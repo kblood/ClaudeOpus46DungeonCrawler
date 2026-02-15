@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+*.pyo
+*.db
+*.sqlite
+savegame.*
+.vscode/
+.idea/
+*.egg-info/
+dist/
+build/
+.env
+*.log
