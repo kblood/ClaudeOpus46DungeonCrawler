@@ -33,6 +33,8 @@ class Game:
         self.player_turn: bool = True
         self.running: bool = True
         self.message_log: Optional[MessageLog] = None
+        from config import GameSettings
+        self.settings: GameSettings = GameSettings()
         self.bosses_defeated: List[str] = []
         self.fov_recompute: bool = True
         self.visible_tiles: set = set()

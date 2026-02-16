@@ -86,3 +86,27 @@ COLOR_HP_LOW = 14
 COLOR_EXPLORED = 15
 COLOR_TITLE = 16
 COLOR_XP_BAR = 17
+
+
+class GameSettings:
+    """Runtime game settings."""
+
+    def __init__(self):
+        self.difficulty: str = "normal"  # "easy", "normal", "hard"
+        self.permadeath: bool = True
+
+    @property
+    def damage_multiplier(self) -> float:
+        if self.difficulty == "easy":
+            return 0.7
+        elif self.difficulty == "hard":
+            return 1.5
+        return 1.0
+
+    @property
+    def monster_hp_multiplier(self) -> float:
+        if self.difficulty == "easy":
+            return 0.8
+        elif self.difficulty == "hard":
+            return 1.3
+        return 1.0
