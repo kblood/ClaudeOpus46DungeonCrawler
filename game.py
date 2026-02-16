@@ -35,6 +35,7 @@ class Game:
         self.message_log: Optional[MessageLog] = None
         from config import GameSettings
         self.settings: GameSettings = GameSettings()
+        self._inv_selected: int | None = None
         self.bosses_defeated: List[str] = []
         self.fov_recompute: bool = True
         self.visible_tiles: set = set()

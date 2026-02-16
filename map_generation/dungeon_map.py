@@ -116,12 +116,6 @@ class DungeonLevel:
         """Carve a vertical corridor."""
         for y in range(min(y1, y2), max(y1, y2) + 1):
             if self.in_bounds(x, y):
-                self.tiles[x][y].set_type(TileType.CORRIDOR)
-
-    def carve_tunnel_v_fixed(self, y1: int, y2: int, x: int) -> None:
-        """Carve a vertical corridor (correct indexing)."""
-        for y in range(min(y1, y2), max(y1, y2) + 1):
-            if self.in_bounds(x, y):
                 self.tiles[y][x].set_type(TileType.CORRIDOR)
 
     def get_monster_at(self, x: int, y: int):

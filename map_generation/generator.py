@@ -36,9 +36,9 @@ def generate_level(level_num: int) -> DungeonLevel:
     for x1, y1, x2, y2 in corridors:
         if random.random() < 0.5:
             dungeon.carve_tunnel_h(x1, x2, y1)
-            dungeon.carve_tunnel_v_fixed(y1, y2, x2)
+            dungeon.carve_tunnel_v(y1, y2, x2)
         else:
-            dungeon.carve_tunnel_v_fixed(y1, y2, x1)
+            dungeon.carve_tunnel_v(y1, y2, x1)
             dungeon.carve_tunnel_h(x1, x2, y2)
 
     # Apply cellular automata to some rooms for cave feel
@@ -110,7 +110,7 @@ def _create_boss_room(dungeon: DungeonLevel, rooms: List[Room]) -> None:
                     nc = nearest.center
                     bc = new_room.center
                     dungeon.carve_tunnel_h(nc.x, bc.x, nc.y)
-                    dungeon.carve_tunnel_v_fixed(nc.y, bc.y, bc.x)
+                    dungeon.carve_tunnel_v(nc.y, bc.y, bc.x)
                     boss_room.is_boss_room = False
                     break
 
@@ -183,7 +183,7 @@ def _ensure_connectivity(dungeon: DungeonLevel) -> None:
             # Connect this room to the nearest visited tile
             nearest = min(visited, key=lambda p: abs(p[0] - c.x) + abs(p[1] - c.y))
             dungeon.carve_tunnel_h(c.x, nearest[0], c.y)
-            dungeon.carve_tunnel_v_fixed(c.y, nearest[1], nearest[0])
+            dungeon.carve_tunnel_v(c.y, nearest[1], nearest[0])
             # Re-flood from this room
             stack = [(c.x, c.y)]
             while stack:
